@@ -2,12 +2,12 @@ config_version=5
 
 [application]
 
-config/name="跨年失败 4.0"
-config/version="4.0"
+config/name="跨年失败 5.0"
+config/version="5.0"
 boot_splash/show_image=false
 boot_splash/bg_color=Color(0.01, 0.015, 0.019, 1)
 config/icon="res://art/app_icon.svg"
-run/main_scene="res://room/room.tscn"
+run/main_scene="res://room/terminal.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [display]
@@ -55,4 +55,5 @@ environment/defaults/default_clear_color=Color(0.055, 0.06, 0.075, 1)
 
 
 anti_aliasing/quality/msaa_3d=2
+
 

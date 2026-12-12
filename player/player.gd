@@ -62,9 +62,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			return
-		if (event.button_mask & MOUSE_BUTTON_MASK_MIDDLE) != 0 or (not game.phone_raised and event.button_mask & MOUSE_BUTTON_MASK_RIGHT):
+		if (event.button_mask & MOUSE_BUTTON_MASK_MIDDLE) != 0 or (event.button_mask & MOUSE_BUTTON_MASK_RIGHT):
 			_look(event.screen_relative * mouse_sensitivity)
-	elif event.is_action_pressed(&"interact") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not game.phone_raised):
+	elif event.is_action_pressed(&"interact") or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 		interaction_requested = true
 		get_viewport().set_input_as_handled()
 
@@ -117,8 +117,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	moving = get_real_velocity().length_squared() > 0.14 and movement.length_squared() > 0.1
 	var eye_height := 1.07 if crouching else 1.62
-	if game != null and game.run.hiding:
-		eye_height = 0.39
 	camera.position.y = lerpf(camera.position.y, eye_height, minf(1.0, delta * 11.0))
 	if moving and is_on_floor():
 		step_time += delta
@@ -156,18 +154,7 @@ func _update_interaction() -> void:
 	reticle.color = RETICLE_FOCUSED if available else RETICLE_IDLE
 	prompt.text = ""
 	if available:
-		var minimal: bool = game.settings.minimal and game.ui.hint_left <= 0.
-		if minimal:
-			var action: StringName = focused.action if focused != game.tv else &"tv"
-			prompt.text = {&"handle":"E  开门", &"peephole":"E  猫眼", &"bolt":"E  反锁" if not game.run.locked else "E  解锁", &"clock_dock":"E  校时", &"eject":"E  退带"}.get(action,"E")
-			if action == &"tv" and game.run.tv_recording:
-				prompt.text = "●  REC    E  停止"
-			elif action == &"clock" and game.run.phase > 0 and not game.run.has(&"clock_ok"):
-				prompt.text = "E  校时"
-			if game.run.has(&"window_ok") or game.lanterns_visible():
-				prompt.text = ""
-		else:
-			prompt.text = "E  ·  " + focused.get_interaction_text()
+		prompt.text = "E   /   " + focused.get_interaction_text()
 	if available:
 		var view := get_viewport().get_visible_rect()
 		var below := Vector2(-prompt.size.x * 0.5, 47.0 if locked else 19.0)
@@ -205,3 +192,5 @@ func center_pointer() -> void:
 	pointer_position = get_viewport().get_visible_rect().get_center()
 	if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and DisplayServer.get_name() != "headless":
 		get_viewport().warp_mouse(pointer_position)
+
+

@@ -2,10 +2,7 @@ extends Node3D
 
 const Models = preload("res://room/models.gd")
 const SetDressing = preload("res://room/set_dressing.gd")
-const City = preload("res://room/courtyard.gd")
-const Phone = preload("res://props/handset.gd")
 const Resident = preload("res://room/resident.gd")
-const MirrorShader = preload("res://art/mirror.gdshader")
 const RegularBroadcast = preload("res://art/broadcast_loop.png")
 const BroadcastMouth = preload("res://art/broadcast_mouth.png")
 const BroadcastFrames := 48
@@ -21,32 +18,13 @@ const TvShader = preload("res://art/broadcast.gdshader")
 
 var room: Node3D
 var set_art: SetDressing
-var courtyard: City
-var handset: Phone
-var echo_actor: Node3D
-var trail: Array[Dictionary] = []
-var framed := false
-var ghost: Node3D
-var reflection: Node3D
-var reflection_ghost: Node3D
-var reflection_head: Node3D
-var reflection_scale := Vector3.ONE
 var hallway_double: Node3D
 var ghost_receiver: Node3D
-var apparition: Node3D
 var hall_view: SubViewport
-var mirror_view: SubViewport
-var camera_view: SubViewport
 var hall_camera: Camera3D
-var mirror_camera: Camera3D
-var phone_camera: Camera3D
 var tv_shader: ShaderMaterial
 var tv_was_on := false
 var since_off := 0.0
-var lamp_on := true
-var history: Array[Dictionary] = []
-var next_capture := 0.0
-var finale_played := false
 
 
 func setup(target: Node3D) -> void:
@@ -54,19 +32,7 @@ func setup(target: Node3D) -> void:
 	set_art = SetDressing.new()
 	add_child(set_art)
 	set_art.setup(room)
-	courtyard = City.new()
-	add_child(courtyard)
 	_build_hallway()
-	_build_reflections()
-	handset = Phone.new()
-	room.player.camera.add_child(handset)
-	handset.setup(set_art)
-	apparition = _actor(self, Vector3(-0.64, 0.0, -1.27), 1)
-	apparition.hide()
-	echo_actor = _actor(self, Vector3.ZERO, 8)
-	echo_actor.hide()
-	ghost = _actor(self, Vector3(1.81, 0.0, 0.84), 1)
-	ghost.hide()
 	tv_shader = ShaderMaterial.new()
 	tv_shader.shader = TvShader
 	tv_shader.set_shader_parameter("broadcast", RegularBroadcast)
@@ -117,26 +83,6 @@ func _build_hallway() -> void:
 	ghost_receiver.hide()
 
 
-func _build_reflections() -> void:
-	mirror_view = _viewport(Vector2i(365, 844), false)
-	mirror_camera = _camera(mirror_view, 38.0, 1 | 2)
-	mirror_camera.keep_aspect = Camera3D.KEEP_HEIGHT
-	var metal := ShaderMaterial.new()
-	metal.shader = MirrorShader
-	metal.set_shader_parameter("mirror_image", mirror_view.get_texture())
-	set_art.mirror.material_override = metal
-	reflection = Resident.spawn(self,Vector3.ZERO,false)
-	reflection.name = "ResidentReflection"
-	Models.mesh_layers(reflection, 2)
-	reflection_scale = reflection.scale
-	reflection_head = reflection
-	reflection_ghost = _actor(self, Vector3(0.44, 0.0, 0.57), 2)
-	camera_view = _viewport(Vector2i(448, 276), false)
-	phone_camera = _camera(camera_view, 69.0, 1 | 8)
-	phone_camera.near = 0.027
-	reflection_ghost.hide()
-
-
 func _actor(parent: Node3D, at: Vector3, layers: int) -> Node3D:
 	var figure := Resident.spawn(parent,at)
 	Models.mesh_layers(figure, layers)
@@ -181,113 +127,7 @@ func update_view(delta: float, game: Node) -> void:
 	hallway_double.position = Vector3(0.0, 0.0, lerpf(-2.0, -0.52, clampf((eye_time - 2.15) * 1.51, 0.0, 1.0))) if is_peephole else Vector3(-0.28, 0.0, -2.1)
 	Models.clip(hallway_double, "walk" if is_peephole and eye_time < 2.82 else "idle")
 	ghost_receiver.visible = running and not is_peephole and run.has(&"double")
-	ghost.visible = (beat == &"corner" or beat == &"blackout") and (not run.light_on or run.blackout)
-	ghost.rotation.y = -0.11 + sin(run.live_seconds * 2.1) * 0.24
-	set_art.draw(delta, run, game)
-	courtyard.update_scene(delta, run, reduced)
-	if run.ending in [&"true", &"together", &"river"] and not finale_played:
-		finale_played = true
-		courtyard.celebrate()
-	if run.ending == &"":
-		finale_played = false
-	var light: OmniLight3D = room.get_node("CeilingLight")
-	light.light_color = Color("#ffc38d").lerp(Color("#7792af"), run.phase * 0.30)
-	var brightness := [.65,.43,.34,.20]
-	var dip := 0.64 if beat == &"final_tv" and not reduced else 1.0
-	light.light_energy = float(brightness[run.phase]) * dip if run.light_on and not run.blackout else 0.0
-	set_art.spot.light_energy = 1.34 if running else 0.0
-	set_art.desk_lamp.light_energy = .88 if lamp_on and not run.blackout else 0.0
-	var room_ambient: WorldEnvironment = room.get_node("WorldEnvironment")
-	room_ambient.environment.ambient_light_energy = 0.024 if run.blackout else 0.074
-	handset.draw(delta, game, camera_view.get_texture())
-	_update_mirror(game)
-	next_capture += delta
-	if next_capture >= 0.06:
-		next_capture = 0.0
-		_capture_devices(game)
-
-
-func _capture_devices(game: Node) -> void:
-	if game.panel != &"":
-		return
-	var r = game.run
-	var actor = game.player
-	var now: float = r.live_seconds
-	if trail.is_empty() or now > trail[-1].time:
-		trail.append({"time":now,"pos":actor.global_position,"yaw":actor.rotation.y,"walk":actor.moving})
-	while trail.size() > 1 and trail[1].time <= now-7.0:
-		trail.pop_front()
-	var sample: Dictionary = trail.front()
-	var delta: Vector3 = sample.pos-actor.global_position
-	var on_camera: bool = game.phone_raised and game.phone_camera_on and not r.call_pending
-	echo_actor.visible = on_camera and r.has(&"double") and not r.has(&"echo_saved") and delta.length()>0.55
-	framed = false
-	if echo_actor.visible:
-		echo_actor.position = sample.pos
-		echo_actor.rotation.y = PI+float(sample.yaw)
-		Models.clip(echo_actor,"walk" if sample.walk else "idle")
-		var ray: Vector3 = sample.pos+Vector3.UP*1.47-actor.camera.global_position
-		framed = ray.normalized().dot(-actor.camera.global_basis.z)>0.935
-	if on_camera:
-		phone_camera.global_transform = game.player.camera.global_transform
-		camera_view.render_target_update_mode = SubViewport.UPDATE_ONCE
-
-
-func _update_mirror(game: Node) -> void:
-	var player = game.player
-	var run = game.run
-	var stamp := Time.get_ticks_msec() / 1000.0
-	history.append({"at": stamp, "position": player.global_position, "yaw": player.rotation.y,
-		"pitch": player.camera.rotation.x, "crouching": player.crouching,
-		"gait": "Run" if player.moving and player.sprinting else ("Walk" if player.moving else "Idle")})
-	while history.size() > 1 and history[1].at < stamp - 0.51:
-		history.pop_front()
-	if not game.player_near_mirror() or game.panel in [&"main", &"settings", &"gallery"]:
-		return
-	var interrupted: bool = run.phase > 0 and (run.active_beat == &"mirror_delay" or (
-		run.has(&"mirror_test") and not run.has(&"mirror_ok")))
-	var sample: Dictionary = history[0] if interrupted else history[-1]
-	reflection.global_position = sample.position
-	reflection.rotation.y = PI + float(sample.yaw)
-	reflection.scale = reflection_scale * Vector3(1.0, 0.72 if sample.crouching else 1.0, 1.0)
-	reflection_head.pitch = -float(sample.pitch)
-	Models.clip(reflection, sample.gait)
-	var show_ghost: bool = (run.phase > 0 and (run.active_beat == &"mirror_point" or (
-		run.has(&"mirror_overstayed") and not run.has(&"mirror_ok")))) or run.ending == &"normal"
-	var eye: Vector3 = player.camera.global_position
-	_project_mirror(eye)
-	if show_ghost and not reflection_ghost.visible:
-		var pane := set_art.mirror
-		var side := -1.0 if eye.x >= pane.global_position.x else 1.0
-		var edge := pane.to_global(Vector3(side * 0.115, 0.0, 0.0))
-		var apparition_offset := 0.54 / maxf(eye.z - pane.global_position.z, 0.18)
-		var at := edge.lerp(mirror_camera.global_position, -1.0 - apparition_offset)
-		reflection_ghost.global_position = Vector3(clampf(at.x, -1.63, 1.63), 0.0, at.z)
-		reflection_ghost.rotation.y = PI + atan2(at.x - eye.x, at.z - eye.z)
-	reflection_ghost.visible = show_ghost
-	reflection.reach = 1.0 if run.active_beat == &"mirror_point" else 0.0
-
-
-func _project_mirror(eye: Vector3) -> void:
-	var pane := set_art.mirror
-	var normal := pane.global_basis.z.normalized()
-	var distance := (eye - pane.global_position).dot(normal)
-	if distance < 0.045:
-		return
-	# The reflected eye looks through the glass. The near plane clips the wall behind it.
-	var reflected_eye := eye - normal * 2.0 * distance
-	mirror_camera.look_at_from_position(reflected_eye, reflected_eye + normal, pane.global_basis.y.normalized())
-	var center := mirror_camera.to_local(pane.global_position)
-	var near := distance + 0.008
-	var ratio := near / distance
-	var height := (pane.mesh as QuadMesh).size.y * pane.global_basis.y.length()
-	mirror_camera.set_frustum(height * ratio, Vector2(center.x, center.y) * ratio, near, 85.0)
-	mirror_view.render_target_update_mode = SubViewport.UPDATE_ONCE
-
-
-func hall_texture() -> Texture2D:
-	return hall_view.get_texture()
-
+	set_art.draw(delta,run,game)
 
 func _viewport(size: Vector2i, own: bool) -> SubViewport:
 	var viewport := SubViewport.new()
