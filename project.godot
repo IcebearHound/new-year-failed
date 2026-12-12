@@ -1,0 +1,58 @@
+config_version=5
+
+[application]
+
+config/name="跨年失败 4.0"
+config/version="4.0"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.01, 0.015, 0.019, 1)
+config/icon="res://art/app_icon.svg"
+run/main_scene="res://room/room.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[input]
+
+move_forward={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":87)]
+}
+move_back={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":83)]
+}
+move_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":65)]
+}
+move_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":68)]
+}
+interact={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"physical_keycode":69)]
+}
+[layer_names]
+
+3d_physics/layer_1="Room and props"
+3d_physics/layer_2="Player"
+3d_physics/layer_3="Interaction targets"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="forward_plus"
+environment/defaults/default_clear_color=Color(0.055, 0.06, 0.075, 1)
+
+
+anti_aliasing/quality/msaa_3d=2
+

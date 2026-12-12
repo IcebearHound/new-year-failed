@@ -1,0 +1,17 @@
+.godot/
+*.tmp
+*.log
+
+# Local copies of third-party packs with source redistribution restrictions.
+/art/itch/apartment/*
+!/art/itch/apartment/LICENSE.txt
+/art/itch/hands/*
+/art/itch/lobby/*
+!/art/itch/lobby/LICENSE.txt
+/art/itch/npc/*
+/art/itch/reflection/*
+!/art/itch/reflection/LICENSE.txt
+/art/itch/starter/*
+!/art/itch/starter/LICENSE.txt
+/art/itch/walls/*
+!/art/itch/walls/LICENSE.txt

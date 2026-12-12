@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://props/television.gd" id="1_tv"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_case"]
+albedo_color = Color(0.115, 0.125, 0.14, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="Mat_glass"]
+albedo_color = Color(0.047, 0.06, 0.075, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_powered"]
+shading_mode = 0
+albedo_color = Color(0.24, 0.58, 0.73, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_case"]
+material = SubResource("Mat_case")
+size = Vector3(0.94, 0.54, 0.10)
+
+[sub_resource type="BoxMesh" id="Mesh_screen"]
+material = SubResource("Mat_glass")
+size = Vector3(0.848, 0.446, 0.012)
+
+[sub_resource type="BoxMesh" id="Mesh_stand"]
+material = SubResource("Mat_case")
+size = Vector3(0.49, 0.05, 0.21)
+
+[sub_resource type="BoxMesh" id="Mesh_post"]
+material = SubResource("Mat_case")
+size = Vector3(0.095, 0.075, 0.079)
+
+[sub_resource type="BoxShape3D" id="Shape_tv"]
+size = Vector3(0.94, 0.54, 0.115)
+
+[node name="Television" type="StaticBody3D"]
+script = ExtResource("1_tv")
+powered_screen = SubResource("Mat_powered")
+
+[node name="Case" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_case")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 0.053)
+mesh = SubResource("Mesh_screen")
+
+[node name="Stand" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.298, 0)
+mesh = SubResource("Mesh_stand")
+
+[node name="StandPost" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.258, 0)
+mesh = SubResource("Mesh_post")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_tv")
