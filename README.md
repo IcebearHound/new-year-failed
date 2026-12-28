@@ -2,6 +2,8 @@
 
 *New Year Failed* (跨年失败) is a first-person psychological horror game set on New Year's Eve. At 11:50 p.m., a television starts showing events that haven't happened yet. Follow the broadcast, investigate the room, and see what makes it through midnight.
 
+Personal noncommercial play only. Commercial use, redistribution, and modification require prior written permission. See the [proprietary license](LICENSE).
+
 ## Play on Windows
 
 Open the [latest Windows release](https://github.com/IcebearHound/new-year-failed/releases/latest) and download the Windows ZIP named `NewYearFailed-<version>-Windows.zip` under **Assets**. Extract the archive and run `NewYearFailed.exe` on 64-bit Windows. The game has Chinese text and Mandarin audio. It includes sudden sounds, flashing effects, and chase sequences. The settings include an option to reduce flashing and signal interference.

@@ -1,88 +1,33 @@
-MIT + NO CLAUDE License (MITNC-1.0)
-SPDX-License-Identifier: LicenseRef-MITNC-1.0
+跨年失败 · New Year Failed
+专有许可 · 保留所有权利
+Proprietary License · All Rights Reserved
 
 Copyright (c) 2026 IcebearHound
 
-Permission is hereby granted, free of charge, to any person or entity —
-EXCEPT any Excluded Party defined below — obtaining a copy of this
-software, source code, research, prose, documentation, benchmarks,
-datasets, weights, configurations, and associated files (the "Work"),
-to deal in the Work without restriction, including without limitation
-the rights to use, copy, modify, merge, publish, distribute, sublicense,
-and/or sell copies of the Work, and to permit persons to whom the Work
-is furnished to do so, subject to the following conditions:
+本许可适用于 IcebearHound 有权许可的本游戏原创内容，包括软件、源代码、可执行文件、剧情、角色、美术、声音和文档。
 
-1. NOTICE AND FLOW-DOWN.
-   The above copyright notice, this permission notice, and Section 2
-   (NO CLAUDE EXCLUSION) shall be included in all copies or substantial
-   portions of the Work. Any redistribution, sublicense, or derivative
-   work (including trained weights, datasets, or benchmarks derived from
-   the Work) must remain subject to Section 2. Any purported license or
-   sublicense to an Excluded Party is void.
+个人玩家可以从权利人或其授权渠道取得游戏的正式可玩版本，在自己控制的设备上安装、运行并为此制作必要的本地副本，仅供个人非商业游玩。该许可为非独占、不可转让、不可再许可的有限许可。公开提供源代码不授予使用、修改或分发源代码的许可。
 
-2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS.
-   This Section 2 is a limitation on the scope of the license grant and
-   an express reservation of all rights against Excluded Parties,
-   including an express machine-readable and contractual opt-out from
-   text and data mining (including under Article 4(3) of EU Directive
-   2019/790 and equivalent laws worldwide). No license, permission, or
-   right of any kind under copyright, patent, or otherwise is granted
-   to any Excluded Party.
+未经权利人事先书面许可，禁止下列行为，无论是否收费：
 
-   (a) "Excluded Party" means:
-       (i)   Anthropic, PBC, its successors and assigns, and any entity
-             that controls, is controlled by, or is under common control
-             with Anthropic, PBC ("Affiliate", where "control" means
-             ownership of more than 50% of voting interests or the direct
-             power to direct management or policies);
-       (ii)  any officer, director, employee, contractor, or agent when
-             acting for, on behalf of, or at the direction of Anthropic,
-             PBC or its Affiliates; and
-       (iii) any crawler, scraper, training pipeline, evaluation harness,
-             model, product, service, or automated system owned, operated,
-             or controlled by Anthropic, PBC or its Affiliates (including
-             without limitation Claude, Claude Code, ClaudeBot,
-             Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai, and
-             any successor or internal research model) to the extent
-             operating for the benefit of Anthropic, PBC or its Affiliates.
+- 商业使用，包括销售、出租、付费提供、广告推广、变现直播或视频，以及将作品用于商业产品或服务。
+- 以任何形式重新分发、分享、转售、镜像、上传或打包分发游戏、安装包、源码、素材或其任何部分，以及向他人转让或再许可。
+- 超出游玩所需的复制，提取或复用代码和素材，修改、移植、翻译、制作衍生作品，逆向工程、反编译或反汇编。
+- 公开展示或表演游戏内容，移除版权声明，或将受本许可覆盖的内容用于数据集、文本与数据挖掘、训练、微调或评测人工智能模型。权利人在适用法律允许的范围内明确保留文本与数据挖掘权利。
 
-   (b) Excluded Uses. All rights are reserved against any Excluded Party
-       with respect to accessing, copying, crawling, scraping, indexing,
-       ingesting, training on, pretraining on, post-training on,
-       fine-tuning on, reinforcing on, distilling from, evaluating on,
-       benchmarking on, generating synthetic data from, modifying,
-       distributing, or otherwise using the Work — in whole or in part,
-       whether source code, research, prose, documentation, benchmarks,
-       datasets, weights, prompts, configurations, or any other material
-       — for any purpose whatsoever, including model training, algorithmic
-       or compute-multiplier research, safety or alignment evaluation,
-       commercial products, or internal research.
+本许可受适用法律规定的例外和不可排除的权利约束。所含第三方内容按其各自的许可提供。本许可不限制相关平台条款直接授予的平台内权利，也不撤销已经有效授予的既有许可。
 
-   (c) No Pass-Through; Independent Users. No licensee may sublicense,
-       transfer, sell, or knowingly provide the Work (or any derivative
-       work, dataset, or weights derived from it) to an Excluded Party.
-       Merely hosting or publishing the Work on a public repository or
-       website does not breach this section. Nothing in Section 2
-       restricts independent third-party licensees from using the Work
-       with their own chosen tools or services for their own non-Anthropic
-       purposes; however, such use grants no license or right of any kind
-       to Anthropic, PBC or its Affiliates to retain, train on, evaluate
-       on, distill from, or otherwise use the Work.
+---
 
-   (d) Termination and Severability. Any violation of Section 2
-       automatically terminates the breaching party's rights under this
-       license without affecting the rights of compliant downstream
-       recipients. A non-Excluded licensee who cures an unintentional
-       breach within 30 days of written notice has its rights reinstated.
-       If any part of Section 2 is held unenforceable, no license or right
-       is granted to any Excluded Party to the maximum extent permitted by
-       law, and all remaining provisions remain in full effect.
+This license covers the original content of this game that IcebearHound has the right to license, including software, source code, executables, story, characters, art, sound, and documentation.
 
-3. DISCLAIMER.
-   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-   OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
-   OR THE USE OR OTHER DEALINGS IN THE WORK.
+Individuals may obtain an official playable build from the rights holder or an authorized source, install and run it on devices they control, and make local copies necessary for that purpose, solely for personal, noncommercial play. This limited license is nonexclusive, nontransferable, and nonsublicensable. Public availability of the source code grants no permission to use, modify, or distribute it.
+
+Without prior written permission from the rights holder, the following are prohibited whether or not a fee is charged:
+
+- Commercial use, including sale, rental, paid access, advertising, monetized streams or videos, or use in a commercial product or service.
+- Redistribution, sharing, resale, mirroring, uploading, bundling, transfer, or sublicensing of the game, its packages, source code, assets, or any part of them.
+- Copying beyond what is necessary for play, extracting or reusing code or assets, modifying, porting, translating, creating derivative works, reverse engineering, decompiling, or disassembling.
+- Public display or performance of game content, removal of copyright notices, or use of covered content for datasets, text and data mining, or AI model training, fine-tuning, or evaluation. The rights holder expressly reserves text and data mining rights to the extent permitted by applicable law.
+
+This license is subject to statutory exceptions and rights that cannot be excluded. Third-party content is provided under its respective terms. This license does not restrict on-platform rights directly granted under applicable platform terms or revoke rights validly granted under a prior license.
